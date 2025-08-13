@@ -41,9 +41,7 @@ func (su *sysUser) Create(req *reqSystem.CreateUserReq) error {
 		global.GeaLogger.Error("转换用户数据失败: ", err)
 		return errors.New("转换用户数据失败")
 	}
-	if v, ok := su.ctx.Value("username").(string); ok {
-		user.CreateBy = v
-	} else {
+	if _, ok := su.ctx.Value("username").(string); !ok {
 		user.CreateBy = "LDAP"
 	}
 	if err := global.GORM.WithContext(su.ctx).Create(user).Error; err != nil {

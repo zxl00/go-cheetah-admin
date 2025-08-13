@@ -71,3 +71,11 @@ type BaseModel struct {
 	DeletedAt gorm.DeletedAt `gorm:"index"` // 删除时间
 	CreateBy  string         `gorm:"column:create_by;comment:'创建来源'" json:"create_by"`
 }
+
+func (b *BaseModel) BeforeCreate(tx *gorm.DB) error {
+	ctx := tx.Statement.Context
+	if v, ok := ctx.Value("username").(string); ok {
+		b.CreateBy = v
+	}
+	return nil
+}

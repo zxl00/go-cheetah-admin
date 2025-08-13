@@ -41,7 +41,6 @@ func (sl *sysLdap) Create(req *system.Ldap) error {
 	if err := global.GORM.WithContext(sl.ctx).First(&lp).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			// 创建
-			req.CreateBy = sl.ctx.Value("username").(string)
 			if err = global.GORM.WithContext(sl.ctx).Create(&req).Error; err != nil {
 				return global.CreateErr(sl.tips, err)
 			}

@@ -38,7 +38,6 @@ func (sr *sysRole) Create(req *reqSystem.CreateRoleReq) error {
 	if err := copier.Copy(&role, req); err != nil {
 		return global.OtherErr(errors.New("转换角色数据失败"))
 	}
-	role.CreateBy = sr.ctx.Value("username").(string)
 	if err := global.GORM.WithContext(sr.ctx).Create(&role).Error; err != nil {
 		return global.CreateErr(sr.tips, err)
 	}

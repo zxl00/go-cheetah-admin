@@ -38,7 +38,6 @@ func (sa *sysApis) Create(req *reqSystem.CreateAPIsReq) error {
 	if err := copier.Copy(&api, req); err != nil {
 		return global.OtherErr(err, "转换路由数据失败")
 	}
-	api.CreateBy = sa.ctx.Value("username").(string)
 	if err := global.GORM.WithContext(sa.ctx).Create(api).Error; err != nil {
 		return global.CreateErr(sa.tips, err)
 	}

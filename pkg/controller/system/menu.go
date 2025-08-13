@@ -38,7 +38,6 @@ func (sm *sysMenu) Create(req *reqSystem.CreateMenuReq) error {
 	if err := copier.Copy(&menu, req); err != nil {
 		return global.OtherErr(errors.New("转换菜单数据失败"), err.Error())
 	}
-	menu.CreateBy = sm.ctx.Value("username").(string)
 	if err := global.GORM.WithContext(sm.ctx).Create(&menu).Error; err != nil {
 		return global.CreateErr(sm.tips, err)
 	}
